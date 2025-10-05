@@ -19,7 +19,7 @@ export const getProfile = async (userName) => {
 export const editUserProfile = async (formData) => {
     try {
         const response = await api.post(`/user/editProfile`, formData, { withCredentials: true });
-        return response.data;           
+        return response;           
     } catch (err) {
         console.log("Error while editing profile in the client side", err);
     }

@@ -8,7 +8,7 @@ const userRouter = express.Router();
 
 userRouter.get('/current', isAuth, getCurrentUser);
 userRouter.get('/profile/:userName', getProfile);
-userRouter.post('/editProfile', upload.single("profilePicture"), editProfile);
+userRouter.post('/editProfile',isAuth, upload.single("profilePicture"), editProfile);
 
 export default userRouter;
 

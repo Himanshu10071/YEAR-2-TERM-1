@@ -42,7 +42,7 @@ export async function editProfile(req, res) {
 
         let profilePicture;
         // we are checking the req part because we have saved the image in req by using multer
-        if(req.file)  profilePicture = uploadToCloudinary(req.file.path);
+        if(req.file.path)  profilePicture = await uploadToCloudinary(req.file.path);
         console.log(req.file);
 
         const updatedUser = await User.findByIdAndUpdate(userId, { userName, name, bio , profilePicture }); // we have stored all the text data
